@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>⚡ ГЕНЕТИКА 2024: УЗНАЙ ВСЮ ПРАВДУ! ⚡</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive; background: #ffff00; margin: 0; }
+        .wrapper { display: grid; grid-template-columns: 250px 1fr 250px; gap: 10px; padding: 10px; }
+        
+        /* ГЛАВНЫЙ КОНТЕЙНЕР */
+        .main-card { background: white; border: 8px double red; padding: 20px; box-shadow: 10px 10px 0px #000; }
+        
+        /* НЕРЕАЛЬНЫЙ КРИНЖ-БАННЕР */
+        .mega-ad { background: linear-gradient(45deg, #ff00ff, #00ffff); border: 4px solid #fff; margin: 15px 0; padding: 10px; display: flex; align-items: center; color: white; text-shadow: 1px 1px #000; cursor: pointer; }
+        .mega-ad img { width: 90px; height: 90px; border: 3px solid gold; margin-right: 15px; }
+
+        /* САЙДБАРЫ С ТРЭШЕМ */
+        .sidebar { display: flex; flex-direction: column; gap: 15px; }
+        .side-ad { background: #fff; border: 2px solid #333; padding: 5px; font-size: 13px; text-align: center; transition: 0.2s; cursor: crosshair; }
+        .side-ad:hover { transform: rotate(-2deg) scale(1.05); background: #ffefef; }
+        .side-ad img { width: 100%; height: 130px; object-fit: cover; margin-bottom: 5px; }
+        .side-ad p { margin: 0; color: #0000ee; text-decoration: underline; font-weight: bold; }
+
+        /* ЭФФЕКТЫ */
+        .blink { animation: blinker 0.3s step-start infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        
+        .rainbow-text { background-image: linear-gradient(to left, violet, indigo, blue, green, yellow, orange, red); -webkit-background-clip: text; color: transparent; font-weight: bold; font-size: 24px; }
+
+        h1 { text-align: center; font-family: 'Impact'; font-size: 45px; transform: skew(-5deg); }
+        .calc-btn { width: 100%; padding: 25px; background: #00ff00; border: 5px outset #fff; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .calc-btn:active { border-style: inset; }
+
+        #results { background: #000080; color: #fff; border: 4px solid #fff; padding: 15px; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <div class="sidebar">
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Пугачева призналась, что ее предки были из...</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Хочешь стать Халком? Пей натощак обычный...</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>ВАЖНО: Если у вас есть родинка на левой пятке, то вы...</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Ученые нашли ген богатства! Проверь свой!</p>
+        </div>
+    </div>
+
+    <!-- ЦЕНТР -->
+    <div class="main-card">
+        <div class="mega-ad" onclick="alert('СКАЧИВАНИЕ ГЕН-МОДИФИКАТОРА НАЧАТО...')">
+            <img src="https://picsum.photos">
+            <div>
+                <b class="blink">ШОК-НОВОСТЬ!</b><br>
+                Обычный парень из Рязани изменил цвет глаз за 2 часа! Посмотрите видео, пока не удалили!
+            </div>
+        </div>
+
+        <h1 class="rainbow-text">🧬 ТВОЯ ДНК - ТВОЯ СУДЬБА 🧬</h1>
+        
+        <div id="traits-container"></div>
+
+        <button class="calc-btn" onclick="calculate()">!!! СГЕНЕРИРОВАТЬ НАСЛЕДНИКА !!!</button>
+
+        <div id="results">
+            <h2 class="blink">АНАЛИЗ ЗАВЕРШЕН!</h2>
+            <div id="results-list"></div>
+            <hr>
+            <p style="font-size:12px; color: #ccc;">*Результаты защищены министерством магии и генетики.</p>
+        </div>
+
+        <div class="mega-ad" style="background: green; margin-top: 20px;">
+            <img src="https://picsum.photos">
+            <div>
+                <b>ХОЧЕШЬ ТАК ЖЕ?</b><br>
+                Мой ребенок родился сразу с высшим образованием! Купи методику за 199 руб.
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <div class="sidebar">
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Этот простой овощ выгонит всех паразитов из генов...</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Ванга предсказала появление калькулятора в 2024 году!</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Нажми сюда, чтобы твои ресницы выросли до пола!</p>
+        </div>
+        <div class="side-ad">
+            <img src="https://picsum.photos">
+            <p>Тайное общество AA скрывает правду о рецессивных людях!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const traits = [
+        { name: "ГЛАЗА", dom: "Карие", rec: "Голубые" },
+        { name: "ВОЛОСЫ", dom: "Темные", rec: "Блонд" },
+        { name: "КУДРИ", dom: "Вьются", rec: "Прямые" },
+        { name: "ЯМОЧКИ", dom: "Есть", rec: "Нет" },
+        { name: "ПОДБОРОДОК", dom: "С ямкой", rec: "Без" },
+        { name: "ЛИНИЯ ЛБА", dom: "Мыс вдовы", rec: "Ровно" },
+        { name: "МОЧКИ", dom: "Свободные", rec: "Сросшиеся" },
+        { name: "РЕСНИЦЫ", dom: "Длинные", rec: "Короткие" },
+        { name: "ВЕСНУШКИ", dom: "Много", rec: "Нет" },
+        { name: "ТРУБОЧКА", dom: "Умеет", rec: "Нет" },
+        { name: "ГУБЫ", dom: "Пухлые", rec: "Тонкие" }
+    ];
+
+    const c = document.getElementById('traits-container');
+    traits.forEach((t, i) => {
+        c.innerHTML += `
+            <div style="margin-bottom:10px; border-bottom:1px solid #ccc; padding:5px;">
+                <b style="font-size:18px;">${t.name}</b><br>
+                <select id="p1-${i}"><option value="AA">Папа: AA (${t.dom})</option><option value="Aa">Папа: Aa (Носитель)</option><option value="aa">Папа: aa (${t.rec})</option></select>
+                <select id="p2-${i}"><option value="AA">Мама: AA (${t.dom})</option><option value="Aa">Мама: Aa (Носитель)</option><option value="aa">Мама: aa (${t.rec})</option></select>
+            </div>`;
+    });
+
+    function calculate() {
+        const list = document.getElementById('results-list');
+        list.innerHTML = '';
+        traits.forEach((t, i) => {
+            const p1 = document.getElementById(`p1-${i}`).value;
+            const p2 = document.getElementById(`p2-${i}`).value;
+            let res = [];
+            for (let a1 of p1) for (let a2 of p2) res.push([a1, a2].sort().join(''));
+            let d = (res.filter(c => c.includes('A')).length / 4) * 100;
+            let r = (res.filter(c => c === 'aa').length / 4) * 100;
+            list.innerHTML += `<div>• ${t.name}: ${t.dom} <b style="color:yellow">${d}%</b> / ${t.rec} <b style="color:yellow">${r}%</b></div>`;
+        });
+        document.getElementById('results').style.display = 'block';
+        alert("ВНИМАНИЕ! Ваш результат успешно зашифрован. Отправьте 500 рублей на развитие науки!");
+    }
+</script>
+</body>
+</html>
